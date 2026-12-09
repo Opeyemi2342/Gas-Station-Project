@@ -109,8 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const nearest = items[findNearestIndex(x)];
             if (!nearest) return;
 
-            nav.style.setProperty("--bead-color", nearest.dataset.color || "#145337");
-            nav.style.setProperty("--bead-glow", nearest.dataset.glow || "rgba(20,83,55,.45)");
+            nav.style.setProperty("--bead-color", nearest.dataset.color || "#4ade80");
+            nav.style.setProperty("--bead-glow", nearest.dataset.glow || "rgba(74,222,128,.45)");
 
             beadIcon.className = `fa-solid ${nearest.dataset.icon || "fa-receipt"} text-base`;
         }
@@ -138,8 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const iconClass = targetItem.dataset.icon || "fa-receipt";
             beadIcon.className = `fa-solid ${iconClass} text-base`;
 
-            nav.style.setProperty("--bead-color", targetItem.dataset.color || "#145337");
-            nav.style.setProperty("--bead-glow", targetItem.dataset.glow || "rgba(20,83,55,.45)");
+            nav.style.setProperty("--bead-color", targetItem.dataset.color || "#4ade80");
+            nav.style.setProperty("--bead-glow", targetItem.dataset.glow || "rgba(74,222,128,.45)");
 
             setBeadPosition(getCenterXForIndex(activeIndex), 1);
 
@@ -1008,8 +1008,8 @@ document.addEventListener("DOMContentLoaded", () => {
             saveReceiptPdfBtn.disabled = false;
 
             saveReceiptPdfBtn.innerHTML = `
-                <i class="fa-solid fa-download"></i>
-                <span>Save Receipt</span>
+                <i class="fa-solid fa-file-pdf text-red-600"></i>
+                <span>Save PDF</span>
             `;
         }
 

@@ -8,22 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProfileModal() {
         if (!profileModal) return;
 
-        const currentWallet =
-            localStorage.getItem("fuelless_wallet_balance") || "0.00";
-        const currentTotalFuel =
-            localStorage.getItem("fuelless_total_litres") || "0";
+        const currentWallet = localStorage.getItem("fuelless_wallet_balance") || "0.00";
+        const currentTotalFuel = localStorage.getItem("fuelless_total_litres") || "0";
 
-        const walletDisplay =
-            document.getElementById("profile-wallet-display");
-        const fuelDisplay =
-            document.getElementById("profile-fuel-display");
+        const walletDisplay = document.getElementById("profile-wallet-display");
+        const fuelDisplay = document.getElementById("profile-fuel-display");
 
         if (walletDisplay) {
-            walletDisplay.textContent =
-                "₦" + Number(currentWallet).toLocaleString("en-NG", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
+            walletDisplay.textContent = "₦" + Number(currentWallet).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
         }
 
         if (fuelDisplay) {
@@ -63,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
     // ==========================================
     // 0. LOAD USER PROFILE & INITIAL STATE
     // ==========================================
@@ -101,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const storedPurchases = JSON.parse(localStorage.getItem('fuelless_purchases')) || [];
-
 
     // ==========================================
     // 1. DYNAMIC NOTIFICATION SYSTEM & 9+ BADGE
@@ -221,53 +216,57 @@ document.addEventListener('DOMContentLoaded', () => {
     function getStationBrandDetails(name) {
         const lowerName = name.toLowerCase();
         
+        // The fallback icon is safely hidden initially
+        const fallbackIcon = `<div class="hidden w-10 h-10 rounded-xl bg-gray-800 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-gray-700 shrink-0"><i class="fa-solid fa-gas-pump"></i></div>`;
+        
+        // Clean HTML structure: Image and Fallback side by side.
+        // If the image fails to load, it hides itself and shows the sibling fallback div.
+        const imgTag = (src, alt) => `
+            <div class="relative shrink-0">
+                <img src="${src}" alt="${alt}" 
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" 
+                     class="w-10 h-10 rounded-xl object-contain bg-white border border-gray-100 shadow-sm p-1">
+                <div class="hidden w-10 h-10 rounded-xl bg-gray-800 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-gray-700">
+                    <i class="fa-solid fa-gas-pump"></i>
+                </div>
+            </div>
+        `;
+
         if (lowerName.includes("total") || lowerName.includes("totalenergies")) {
             return { 
                 brandName: "TotalEnergies", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-red-600 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-red-500 shrink-0">TOTAL</div>`, 
+                logoHtml: imgTag("./assets/logos/total.png", "TotalEnergies"), 
                 badge: "bg-red-50 text-red-700 border-red-200" 
             };
         } else if (lowerName.includes("nnpc") || lowerName.includes("retail")) {
             return { 
                 brandName: "NNPC Retail", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-green-700 text-yellow-300 font-extrabold flex items-center justify-center text-xs shadow-md border border-green-600 shrink-0">NNPC</div>`, 
+                logoHtml: imgTag("./assets/logos/nnpc.png", "NNPC"), 
                 badge: "bg-green-50 text-green-800 border-green-200" 
-            };
-        } else if (lowerName.includes("oando")) {
-            return { 
-                brandName: "Oando PLC", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-emerald-500 shrink-0">OANDO</div>`, 
-                badge: "bg-emerald-50 text-emerald-700 border-emerald-200" 
-            };
-        } else if (lowerName.includes("mobil") || lowerName.includes("11plc") || lowerName.includes("11")) {
-            return { 
-                brandName: "Mobil / 11PLC", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-blue-500 shrink-0">MOBIL</div>`, 
-                badge: "bg-blue-50 text-blue-700 border-blue-200" 
             };
         } else if (lowerName.includes("conoil")) {
             return { 
                 brandName: "Conoil", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-amber-600 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-amber-500 shrink-0">CON</div>`, 
+                logoHtml: imgTag("./assets/logos/conoil.png", "Conoil"), 
                 badge: "bg-amber-50 text-amber-700 border-amber-200" 
             };
-        } else if (lowerName.includes("ardova") || lowerName.includes("ap")) {
+        } else if (lowerName.includes("mrs")) {
             return { 
-                brandName: "Ardova PLC (AP)", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-orange-600 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-orange-500 shrink-0">AP</div>`, 
-                badge: "bg-orange-50 text-orange-700 border-orange-200" 
+                brandName: "MRS Oil", 
+                logoHtml: imgTag("./assets/logos/mrs.png", "MRS"), 
+                badge: "bg-blue-50 text-blue-700 border-blue-200" 
             };
-        } else if (lowerName.includes("matrix")) {
+        } else if (lowerName.includes("petrocam")) {
             return { 
-                brandName: "Matrix Energy", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-purple-700 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-purple-600 shrink-0">MTX</div>`, 
-                badge: "bg-purple-50 text-purple-700 border-purple-200" 
+                brandName: "Petrocam", 
+                logoHtml: imgTag("./assets/logos/petrocam.png", "Petrocam"), 
+                badge: "bg-emerald-50 text-emerald-700 border-emerald-200" 
             };
-        } else if (lowerName.includes("rano") || lowerName.includes("a.a. rano")) {
+        } else if (lowerName.includes("forte")) {
             return { 
-                brandName: "A.A. Rano", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-yellow-500 text-green-950 font-extrabold flex items-center justify-center text-xs shadow-md border border-yellow-400 shrink-0">RANO</div>`, 
-                badge: "bg-yellow-50 text-yellow-800 border-yellow-200" 
+                brandName: "Forte Oil", 
+                logoHtml: imgTag("./assets/logos/forte.png", "Forte Oil"), 
+                badge: "bg-red-50 text-red-700 border-red-200" 
             };
         } else {
             return { 

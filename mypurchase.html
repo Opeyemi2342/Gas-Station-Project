@@ -14,19 +14,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
+        /* Transparent iPhone Glass Meniscus Dock (Hidden at lg: 1024px+ when sidebar is used) */
         .meniscus-dock-wrap {
             position: fixed;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 24px);
-            max-width: 440px;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            width: auto;
+            max-width: none;
             z-index: 40;
             user-select: none;
             touch-action: none;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
             .meniscus-dock-wrap {
                 display: none !important;
             }
@@ -37,17 +38,37 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             align-items: center;
-            height: 64px;
-            padding: 0 8px;
-            border-radius: 26px;
-            background: rgba(17, 24, 21, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .08);
+            height: 66px;
+            padding: 0 12px;
+            border-radius: 28px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(15, 23, 42, 0.12) 100%),
+                rgba(15, 28, 22, 0.24);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 14px 32px rgba(15, 23, 42, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.25);
             overflow: visible;
         }
 
+        /* Subtle glossy top light reflection */
+        .meniscus-bar::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 20px;
+            right: 20px;
+            height: 18px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Transparent glass meniscus cutout */
         .meniscus-cutout {
             position: absolute;
             top: -1px;
@@ -70,10 +91,13 @@
             inset: 0;
             border-bottom-left-radius: 38px;
             border-bottom-right-radius: 38px;
-            background: #FAF9F5;
-            box-shadow: inset 0 -2px 6px rgba(0, 0, 0, .14);
+            background: rgba(250, 249, 245, 0.42);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.35);
         }
 
+        /* Glossy liquid bead */
         .meniscus-bead {
             position: absolute;
             top: -20px;
@@ -85,14 +109,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #092618;
-            background: var(--bead-color, #145337);
-            box-shadow: 0 8px 24px var(--bead-glow, rgba(20, 83, 55, .45)),
-                0 0 0 4px rgba(17, 24, 21, .92),
-                inset 0 2px 4px rgba(255, 255, 255, .55);
+            color: #072216;
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0) 72%),
+                var(--bead-color, #4ade80);
+            box-shadow:
+                0 10px 24px var(--bead-glow, rgba(74, 222, 128, .48)),
+                0 0 0 3px rgba(255, 255, 255, 0.55),
+                inset 0 2px 4px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.16);
             transform: translateX(var(--bead-x, 0px)) scale(var(--bead-scale, 1));
             transition: transform .42s cubic-bezier(.22, 1.25, .36, 1),
-                background-color .28s ease, box-shadow .28s ease;
+                background .28s ease, box-shadow .28s ease;
             cursor: grab;
             z-index: 4;
         }
@@ -102,7 +130,7 @@
         }
 
         .meniscus-bead.dragging {
-            transition: background-color .28s ease, box-shadow .28s ease;
+            transition: background .28s ease, box-shadow .28s ease;
         }
 
         .meniscus-item {
@@ -114,10 +142,11 @@
             align-items: center;
             justify-content: center;
             gap: 3px;
-            color: #9ca3af;
-            font-size: 10px;
-            font-weight: 500;
+            color: rgba(15, 23, 42, 0.72);
+            font-size: 11px;
+            font-weight: 600;
             text-decoration: none;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.65);
             transition: color .22s ease, transform .22s ease;
             -webkit-tap-highlight-color: transparent;
         }
@@ -137,9 +166,10 @@
         }
 
         .meniscus-item.is-active span {
-            color: var(--bead-color, #145337);
-            font-weight: 700;
+            color: #092618;
+            font-weight: 800;
             transform: translateY(7px) scale(1.04);
+            text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
         }
 
         .page-transition-out {
@@ -429,7 +459,7 @@
         </header>
 
         <main id="main-content"
-            class="flex-1 overflow-y-auto px-4 py-8 pb-24 md:pb-8 max-w-3xl mx-auto w-full transition-all duration-200">
+            class="flex-1 overflow-y-auto px-4 py-8 pb-24 lg:pb-8 max-w-3xl mx-auto w-full transition-all duration-200">
             <div id="no-purchases-container" class="hidden text-center py-16 px-4">
                 <div
                     class="w-20 h-20 bg-emerald-50 text-emerald-800 rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-sm border border-emerald-100">
@@ -556,8 +586,8 @@
             </div>
         </main>
 
-        <!-- Meniscus Mobile Bottom Navigation -->
-        <div class="meniscus-dock-wrap md:hidden">
+        <!-- Transparent Glass Meniscus Bottom Navigation (Mobile & Unfolded Screens < lg) -->
+        <div class="meniscus-dock-wrap lg:hidden">
             <nav id="meniscus-nav" class="meniscus-bar" aria-label="Primary Mobile Navigation">
                 <div id="meniscus-cutout" class="meniscus-cutout" aria-hidden="true"></div>
                 <a href="./welcomepage.html" data-index="0" data-color="#a3e635" data-glow="rgba(163,230,53,.45)"
@@ -745,11 +775,6 @@
                                 <p class="mt-2 text-[8px] font-bold tracking-widest text-emerald-700">POWERED BY
                                     FUELLESS</p>
                             </div>
-                            <button id="save-receipt-pdf-btn" type="button"
-                                class="receipt-action-button flex-1 flex items-center justify-center gap-2 bg-white text-[#073621] hover:bg-[#F0F5F1]">
-                                <i class="fa-solid fa-download"></i>
-                                <span>Save Receipt</span>
-                            </button>
                         </div>
                     </div>
                 </div>

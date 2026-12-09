@@ -434,6 +434,19 @@ document.addEventListener('DOMContentLoaded', () => {
         let activeIndex = 2; // Buy tab on Buy Fuel page
         let isDragging = false;
 
+        function applyBeadAppearance(targetItem) {
+            if (!targetItem) return;
+            const isFuelless = targetItem.dataset.brand === "fuelless";
+            const color = targetItem.dataset.color || "#16a34a";
+            const glow = targetItem.dataset.glow || "rgba(22, 163, 74, 0.55)";
+            const iconClass = targetItem.dataset.icon || "fa-bolt";
+
+            bead.classList.toggle("is-fuelless-brand", isFuelless);
+            nav.style.setProperty("--bead-color", color);
+            nav.style.setProperty("--bead-glow", glow);
+            beadIcon.className = `fa-solid ${iconClass} text-base`;
+        }
+
         function getCenterXForIndex(index) {
             const item = items[index];
             if (!item) return 0;
@@ -469,13 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function syncColorForPosition(x) {
             const nearest = items[findNearestIndex(x)];
             if (!nearest) return;
-            const color = nearest.dataset.color || "#facc15";
-            const glow = nearest.dataset.glow || "rgba(250, 204, 21, 0.6)";
-            const iconClass = nearest.dataset.icon || "fa-bolt";
-
-            nav.style.setProperty("--bead-color", color);
-            nav.style.setProperty("--bead-glow", glow);
-            beadIcon.className = `fa-solid ${iconClass} text-base`;
+            applyBeadAppearance(nearest);
         }
 
         function navigateSmoothly(href) {
@@ -495,14 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.classList.toggle("is-active", idx === activeIndex);
             });
 
-            const iconClass = targetItem.dataset.icon || "fa-bolt";
-            beadIcon.className = `fa-solid ${iconClass} text-base`;
-
-            const color = targetItem.dataset.color || "#facc15";
-            const glow = targetItem.dataset.glow || "rgba(250, 204, 21, 0.6)";
-            nav.style.setProperty("--bead-color", color);
-            nav.style.setProperty("--bead-glow", glow);
-
+            applyBeadAppearance(targetItem);
             setBeadPosition(getCenterXForIndex(activeIndex), 1);
 
             const href = targetItem.getAttribute("href");
