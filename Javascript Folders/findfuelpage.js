@@ -7,20 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openProfileModal() {
         if (!profileModal) return;
-
         const currentWallet = localStorage.getItem("fuelless_wallet_balance") || "0.00";
         const currentTotalFuel = localStorage.getItem("fuelless_total_litres") || "0";
-
         const walletDisplay = document.getElementById("profile-wallet-display");
         const fuelDisplay = document.getElementById("profile-fuel-display");
 
         if (walletDisplay) {
-            walletDisplay.textContent = "₦" + Number(currentWallet).toLocaleString("en-NG", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
+            walletDisplay.textContent = "₦" + Number(currentWallet).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
-
         if (fuelDisplay) {
             fuelDisplay.textContent = currentTotalFuel + " L";
         }
@@ -42,13 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
         profileModal.classList.remove("flex");
     }
 
-    if (closeProfileModal) {
-        closeProfileModal.addEventListener("click", closeProfile);
-    }
-
-    if (closeProfileModalBtn) {
-        closeProfileModalBtn.addEventListener("click", closeProfile);
-    }
+    if (closeProfileModal) closeProfileModal.addEventListener("click", closeProfile);
+    if (closeProfileModalBtn) closeProfileModalBtn.addEventListener("click", closeProfile);
 
     if (clearDataBtn) {
         clearDataBtn.addEventListener("click", () => {
@@ -73,25 +62,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const sidebarUserName = document.querySelector('aside h5');
         const sidebarUserEmail = document.querySelector('aside p.text-gray-400');
         const sidebarAvatar = document.querySelector('aside div.bg-amber-200');
-
         const nameToDisplay = user.fullName || "User";
 
-        if (welcomeHeading) {
-            welcomeHeading.textContent = `WELCOME BACK, ${nameToDisplay.toUpperCase()}`;
-        }
-        if (sidebarUserName) {
-            sidebarUserName.textContent = user.fullName;
-        }
-        if (sidebarUserEmail && user.email) {
-            sidebarUserEmail.textContent = user.email;
-        }
+        if (welcomeHeading) welcomeHeading.textContent = `WELCOME BACK, ${nameToDisplay.toUpperCase()}`;
+        if (sidebarUserName) sidebarUserName.textContent = user.fullName;
+        if (sidebarUserEmail && user.email) sidebarUserEmail.textContent = user.email;
         if (sidebarAvatar && user.fullName) {
-            const initials = user.fullName
-                .split(' ')
-                .map(n => n[0])
-                .join('')
-                .toUpperCase()
-                .slice(0, 2);
+            const initials = user.fullName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
             sidebarAvatar.textContent = initials;
         }
     }
@@ -209,18 +186,15 @@ document.addEventListener('DOMContentLoaded', () => {
         renderNotificationItems();
     });
 
-
     // ==========================================
     // 2. NIGERIAN FUEL STATION BRAND LOGO SYSTEM
     // ==========================================
     function getStationBrandDetails(name) {
         const lowerName = name.toLowerCase();
         
-        // The fallback icon is safely hidden initially
+        // Fallback icon
         const fallbackIcon = `<div class="hidden w-10 h-10 rounded-xl bg-gray-800 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-gray-700 shrink-0"><i class="fa-solid fa-gas-pump"></i></div>`;
         
-        // Clean HTML structure: Image and Fallback side by side.
-        // If the image fails to load, it hides itself and shows the sibling fallback div.
         const imgTag = (src, alt) => `
             <div class="relative shrink-0">
                 <img src="${src}" alt="${alt}" 
@@ -233,106 +207,36 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         if (lowerName.includes("total") || lowerName.includes("totalenergies")) {
-            return { 
-                brandName: "TotalEnergies", 
-                logoHtml: imgTag("./assets/logos/total.png", "TotalEnergies"), 
-                badge: "bg-red-50 text-red-700 border-red-200" 
-            };
+            return { brandName: "TotalEnergies", logoHtml: imgTag("./assets/logos/totalenergies.png", "TotalEnergies"), badge: "bg-red-50 text-red-700 border-red-200" };
         } else if (lowerName.includes("nnpc") || lowerName.includes("retail")) {
-            return { 
-                brandName: "NNPC Retail", 
-                logoHtml: imgTag("./assets/logos/nnpc.png", "NNPC"), 
-                badge: "bg-green-50 text-green-800 border-green-200" 
-            };
+            return { brandName: "NNPC Retail", logoHtml: imgTag("./assets/logos/nnpc.png.png", "NNPC"), badge: "bg-green-50 text-green-800 border-green-200" };
         } else if (lowerName.includes("conoil")) {
-            return { 
-                brandName: "Conoil", 
-                logoHtml: imgTag("./assets/logos/conoil.png", "Conoil"), 
-                badge: "bg-amber-50 text-amber-700 border-amber-200" 
-            };
+            return { brandName: "Conoil", logoHtml: imgTag("./assets/logos/conoil.png", "Conoil"), badge: "bg-amber-50 text-amber-700 border-amber-200" };
         } else if (lowerName.includes("mrs")) {
-            return { 
-                brandName: "MRS Oil", 
-                logoHtml: imgTag("./assets/logos/mrs.png", "MRS"), 
-                badge: "bg-blue-50 text-blue-700 border-blue-200" 
-            };
+            return { brandName: "MRS Oil", logoHtml: imgTag("./assets/logos/mrs.png", "MRS"), badge: "bg-blue-50 text-blue-700 border-blue-200" };
         } else if (lowerName.includes("petrocam")) {
-            return { 
-                brandName: "Petrocam", 
-                logoHtml: imgTag("./assets/logos/petrocam.png", "Petrocam"), 
-                badge: "bg-emerald-50 text-emerald-700 border-emerald-200" 
-            };
+            return { brandName: "Petrocam", logoHtml: imgTag("./assets/logos/petrocam.png", "Petrocam"), badge: "bg-emerald-50 text-emerald-700 border-emerald-200" };
         } else if (lowerName.includes("forte")) {
-            return { 
-                brandName: "Forte Oil", 
-                logoHtml: imgTag("./assets/logos/forte.png", "Forte Oil"), 
-                badge: "bg-red-50 text-red-700 border-red-200" 
-            };
+            return { brandName: "Forte Oil", logoHtml: imgTag("./assets/logos/forte.png.jpeg", "Forte Oil"), badge: "bg-red-50 text-red-700 border-red-200" };
+        } else if (lowerName.includes("mobil")) {
+            return { brandName: "Mobil", logoHtml: imgTag("./assets/logos/mobil.png.png", "Mobil"), badge: "bg-blue-50 text-blue-700 border-blue-200" };
+        } else if (lowerName.includes("nipco")) {
+            return { brandName: "NIPCO", logoHtml: imgTag("./assets/logos/nipco.png.png", "NIPCO"), badge: "bg-amber-50 text-amber-700 border-amber-200" };
+        } else if (lowerName.includes("rainoil")) {
+            return { brandName: "Rainoil", logoHtml: imgTag("./assets/logos/rainoil.png.png", "Rainoil"), badge: "bg-teal-50 text-teal-700 border-teal-200" };
         } else {
-            return { 
-                brandName: name || "Independent Station", 
-                logoHtml: `<div class="w-10 h-10 rounded-xl bg-gray-800 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-gray-700 shrink-0"><i class="fa-solid fa-gas-pump"></i></div>`, 
-                badge: "bg-gray-50 text-gray-700 border-gray-200" 
-            };
+            return { brandName: name || "Independent Station", logoHtml: `<div class="w-10 h-10 rounded-xl bg-gray-800 text-white font-extrabold flex items-center justify-center text-xs shadow-md border border-gray-700 shrink-0"><i class="fa-solid fa-gas-pump"></i></div>`, badge: "bg-gray-50 text-gray-700 border-gray-200" };
         }
     }
 
-
     // ==========================================
-    // 3. DEFAULT AGO-IWOYE / NIGERIA FALLBACK STATIONS
+    // 3. STATE & DOM ELEMENTS (NO FALLBACK STATIONS)
     // ==========================================
-    const fallbackStations = [
-        {
-            name: "TotalEnergies Ago-Iwoye",
-            fullAddress: "Station Road, Ago-Iwoye, Ogun State, Nigeria",
-            area: "Ago-Iwoye",
-            price: 865,
-            distanceKm: 0.5,
-            queueStatus: "Low queue",
-            queueColor: "text-emerald-600",
-            dotColor: "bg-emerald-500",
-            waitTime: "3 min",
-            hasPMS: true,
-            hasCNG: true,
-            lat: 6.9167,
-            lon: 3.9167
-        },
-        {
-            name: "NNPC Mega Station",
-            fullAddress: "Sagamu-Ijebu Ode Expressway, near Ago-Iwoye Junction, Ogun State",
-            area: "Ago-Iwoye Axis",
-            price: 855,
-            distanceKm: 2.1,
-            queueStatus: "Moderate",
-            queueColor: "text-amber-600",
-            dotColor: "bg-amber-500",
-            waitTime: "6 min",
-            hasPMS: true,
-            hasCNG: true,
-            lat: 6.9250,
-            lon: 3.9200
-        },
-        {
-            name: "A.A. Rano Filling Station",
-            fullAddress: "Ago-Iwoye Main Town Road, Ogun State, Nigeria",
-            area: "Ago-Iwoye",
-            price: 870,
-            distanceKm: 1.4,
-            queueStatus: "Fast service",
-            queueColor: "text-emerald-600",
-            dotColor: "bg-emerald-500",
-            waitTime: "4 min",
-            hasPMS: true,
-            hasCNG: false,
-            lat: 6.9130,
-            lon: 3.9110
-        }
-    ];
-
-    let masterStationsDatabase = [...fallbackStations];
-    let currentActiveList = [...masterStationsDatabase];
+    let masterStationsDatabase = [];
+    let currentActiveList = [];
 
     const gridContainer = document.getElementById('stations-grid');
+    const skeletonContainer = document.getElementById('skeleton-loader');
     const searchInput = document.getElementById('search-input');
     const locationBtn = document.getElementById('location-btn');
     const locationText = document.getElementById('location-text');
@@ -351,10 +255,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentFilter = "all";
 
+    // ==========================================
+    // 4. SKELETON & RENDER FUNCTIONS
+    // ==========================================
+    
+    function createSkeletonCards() {
+        if(!skeletonContainer) return;
+        let skeletons = '';
+        for (let i = 0; i < 4; i++) {
+            skeletons += `
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between animate-pulse">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gray-200"></div>
+                                <div class="space-y-2">
+                                    <div class="h-3 bg-gray-200 rounded w-24"></div>
+                                    <div class="h-2 bg-gray-200 rounded w-16"></div>
+                                </div>
+                            </div>
+                            <div class="h-4 bg-gray-200 rounded-full w-16"></div>
+                        </div>
+                        <div class="h-10 bg-gray-100 rounded-xl mb-3"></div>
+                        <div class="flex gap-2 mb-4">
+                            <div class="h-5 bg-gray-100 rounded w-24"></div>
+                            <div class="h-5 bg-gray-100 rounded w-24"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 bg-gray-50/60 p-3 rounded-xl mb-3">
+                            <div class="space-y-2">
+                                <div class="h-2 bg-gray-200 rounded w-12"></div>
+                                <div class="h-4 bg-gray-200 rounded w-16"></div>
+                            </div>
+                            <div class="space-y-2 border-l border-gray-200 pl-3">
+                                <div class="h-2 bg-gray-200 rounded w-12"></div>
+                                <div class="h-4 bg-gray-200 rounded w-12"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="h-10 bg-gray-100 rounded-xl w-full"></div>
+                        <div class="h-10 bg-gray-200 rounded-xl w-full"></div>
+                    </div>
+                </div>
+            `;
+        }
+        skeletonContainer.innerHTML = skeletons;
+    }
 
-    // ==========================================
-    // 4. FLICKER-FREE RENDER FUNCTION
-    // ==========================================
+    function toggleSkeleton(isLoading) {
+        if (!skeletonContainer || !gridContainer) return;
+        
+        if (isLoading) {
+            createSkeletonCards();
+            skeletonContainer.classList.remove('hidden');
+            gridContainer.classList.add('hidden');
+        } else {
+            skeletonContainer.classList.add('hidden');
+            gridContainer.classList.remove('hidden');
+            gridContainer.classList.add('animate-fade-in'); 
+        }
+    }
+
     function renderStations(list) {
         if (!gridContainer) return;
 
@@ -370,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
             emptyDiv.className = "col-span-full py-12 text-center text-gray-400 text-xs";
             emptyDiv.innerHTML = `
                 <i class="fa-solid fa-gas-pump text-2xl mb-2 opacity-30"></i>
-                <p>No fueling or CNG stations found matching your criteria in this area.</p>
+                <p>No fueling or CNG stations found in this area.</p>
             `;
             fragment.appendChild(emptyDiv);
             gridContainer.innerHTML = '';
@@ -460,10 +421,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const stationName = e.currentTarget.getAttribute('data-station');
                 const stationPrice = e.currentTarget.getAttribute('data-price');
                 const stationAddress = e.currentTarget.getAttribute('data-address');
-
                 const selectedStation = { name: stationName, price: stationPrice, address: stationAddress };
                 localStorage.setItem('fuelless_selected_station', JSON.stringify(selectedStation));
-
                 window.location.href = './buyfuelpage.html';
             });
         });
@@ -475,12 +434,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const address = btn.getAttribute('data-address');
                 const lat = btn.getAttribute('data-lat');
                 const lon = btn.getAttribute('data-lon');
-
                 openDirectionModal(name, address, lat, lon);
             });
         });
     }
-
 
     // ==========================================
     // 5. GOOGLE MAPS ROUTING MODAL HANDLER
@@ -504,11 +461,11 @@ document.addEventListener('DOMContentLoaded', () => {
         directionModal.classList.remove("flex");
     });
 
-
     // ==========================================
     // 6. FETCH LIVE STATIONS ANYWHERE IN NIGERIA
     // ==========================================
     async function fetchRealTimeStations(lat, lng, areaName = "your location") {
+        toggleSkeleton(true); // Show Skeleton while loading
         if (locationText) locationText.textContent = "Scanning area...";
 
         try {
@@ -567,8 +524,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 fetchedStations = await Promise.all(stationPromises);
-            } else {
-                fetchedStations = [...fallbackStations];
             }
 
             masterStationsDatabase = fetchedStations.filter(st => st.distanceKm <= 6.0);
@@ -580,13 +535,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (stationSubheading) stationSubheading.textContent = `Showing verified stations sorted by distance`;
 
             renderStations(currentActiveList);
+            toggleSkeleton(false); // Hide skeleton and show grid
+            
             if (locationText) locationText.textContent = "GPS Active";
 
         } catch (err) {
             console.error("Live station fetch error:", err);
-            masterStationsDatabase = fallbackStations.filter(st => st.distanceKm <= 6.0);
-            currentActiveList = [...masterStationsDatabase];
+            
+            // On error, clear list and hide skeleton
+            masterStationsDatabase = [];
+            currentActiveList = [];
+            
             renderStations(currentActiveList);
+            toggleSkeleton(false);
+            
             if (locationText) locationText.textContent = "Use GPS";
         }
     }
@@ -599,11 +561,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
     }
 
-
     // ==========================================
-    // 7. AUTO-DETECT GPS (AGO-IWOYE / NIGERIA)
+    // 7. AUTO-DETECT GPS
     // ==========================================
     function autoDetectUserLocation() {
+        toggleSkeleton(true); // Show skeleton immediately
+        
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 async (position) => {
@@ -632,6 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     await fetchRealTimeStations(lat, lng, locationName);
                 },
                 () => {
+                    // If user denies location, fetch fallback area
                     fetchRealTimeStations(6.9167, 3.9167, "Ago-Iwoye");
                 },
                 { timeout: 8000 }
@@ -649,15 +613,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
     // ==========================================
-    // 8. LANDMARK OR TOWN SEARCH IN NIGERIA
+    // 8. LANDMARK OR TOWN SEARCH
     // ==========================================
     async function handleLandmarkSearch() {
         const query = searchInput.value.trim();
         if (!query) return;
 
-        if (stationHeading) stationHeading.textContent = `Stations around "${query}"`;
+        toggleSkeleton(true); // Show skeleton for search
+        if (stationHeading) stationHeading.textContent = `Searching around "${query}"...`;
 
         try {
             const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + " Nigeria")}`);
@@ -677,12 +641,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 await fetchRealTimeStations(lat, lon, query);
             } else {
-                alert("Location not found in Nigeria. Please check spelling (e.g. Ago-Iwoye, Ijebu-Ode, Ibadan).");
+                alert("Location not found in Nigeria. Please check spelling.");
                 if (stationHeading) stationHeading.textContent = "Location search failed";
+                toggleSkeleton(false); // Hide skeleton on fail
             }
         } catch (err) {
             console.error("Landmark lookup error:", err);
             alert("Could not resolve location coordinates.");
+            toggleSkeleton(false); // Hide skeleton on error
         }
     }
 
@@ -692,9 +658,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
     // ==========================================
-    // 9. FILTER CHIPS (Including CNG tab)
+    // 9. FILTER CHIPS
     // ==========================================
     const filterChips = document.querySelectorAll('.filter-chip');
     filterChips.forEach(chip => {
@@ -724,7 +689,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-
     // ==========================================
     // 10. GOOGLE MAP VIEW TOGGLE
     // ==========================================
@@ -737,7 +701,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
     // ==========================================
     // 11. MENISCUS SLIDING & DRAGGABLE NAVIGATION
     // ==========================================
@@ -749,7 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (nav && bead && cutout && beadIcon) {
         const items = Array.from(nav.querySelectorAll(".meniscus-item"));
-        let activeIndex = 1; // Stations tab on Find Fuel page
+        let activeIndex = 1; 
         let isDragging = false;
 
         function getCenterXForIndex(index) {

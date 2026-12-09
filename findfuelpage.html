@@ -175,100 +175,68 @@
             transform: translateY(6px);
             transition: opacity 0.18s ease, transform 0.18s ease;
         }
+
+        /* Skeleton Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
     </style>
 </head>
 
 <body class="h-full m-0 overflow-hidden bg-[#F8F9FA] font-sans text-gray-800 antialiased">
     <div class="flex h-screen w-full overflow-hidden">
+        <!-- Sidebar (same as before) -->
         <aside id="sidebar"
             class="hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-gray-200 bg-white p-6 lg:flex">
-
+            <!-- ... (Your sidebar HTML remains exactly the same) ... -->
             <div>
                 <div class="flex items-center gap-3">
                     <div class="flex h-9 w-9 items-center justify-center rounded-full bg-green-700">
                         <i class="fa-solid fa-bolt text-yellow-300"></i>
                     </div>
-
-                    <span class="text-xl font-bold">
-                        Fuel<span class="text-green-700">less</span>
-                    </span>
+                    <span class="text-xl font-bold">Fuel<span class="text-green-700">less</span></span>
                 </div>
-
                 <div class="mt-5 space-y-1">
-                    <p class="mb-3 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                        Menu
-                    </p>
-
-                    <a href="./index.html" data-nav-link
-                        class="flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 hover:text-gray-900 font-semibold rounded-xl text-sm transition shadow-sm mb-2">
-                        <i class="fa-solid fa-globe text-base text-yellow-300"></i>
-                        <span>Home</span>
+                    <p class="mb-3 text-[10px] font-bold uppercase tracking-wider text-gray-400">Menu</p>
+                    <a href="./index.html" data-nav-link class="flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 hover:text-gray-900 font-semibold rounded-xl text-sm transition shadow-sm mb-2">
+                        <i class="fa-solid fa-globe text-base text-yellow-300"></i><span>Home</span>
                     </a>
-
-                    <a href="./welcomepage.html" data-nav-link
-                        class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
-                        <i class="fa-solid fa-house text-base"></i>
-                        <span>Overview</span>
+                    <a href="./welcomepage.html" data-nav-link class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
+                        <i class="fa-solid fa-house text-base"></i><span>Overview</span>
                     </a>
-
-                    <a href="./findfuelpage.html" data-nav-link
-                        class="flex items-center space-x-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
-                        <i class="fa-solid fa-gas-pump text-base"></i>
-                        <span>Find fuel</span>
+                    <a href="./findfuelpage.html" data-nav-link class="flex items-center space-x-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+                        <i class="fa-solid fa-gas-pump text-base"></i><span>Find fuel</span>
                     </a>
-
-                    <a href="./buyfuelpage.html" data-nav-link
-                        class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
-                        <i class="fa-solid fa-wallet text-base"></i>
-                        <span>Buy fuel</span>
+                    <a href="./buyfuelpage.html" data-nav-link class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
+                        <i class="fa-solid fa-wallet text-base"></i><span>Buy fuel</span>
                     </a>
-
-                    <a href="./mypurchase.html" data-nav-link
-                        class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
-                        <i class="fa-solid fa-receipt text-base"></i>
-                        <span>My purchases</span>
+                    <a href="./mypurchase.html" data-nav-link class="flex items-center space-x-3 rounded-xl px-4 py-3 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-900">
+                        <i class="fa-solid fa-receipt text-base"></i><span>My purchases</span>
                     </a>
                 </div>
             </div>
-
             <div class="space-y-6">
                 <div class="relative overflow-hidden rounded-2xl bg-emerald-950 p-5 text-white">
-                    <div
-                        class="mb-3 flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-800/60 text-xs text-lime-400">
+                    <div class="mb-3 flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-800/60 text-xs text-lime-400">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
-
                     <h4 class="mb-1 text-sm font-semibold">Need help?</h4>
-                    <p class="mb-4 text-xs text-emerald-200/80">
-                        Our support team is online.
-                    </p>
-
-                    <button
-                        class="w-full rounded-xl bg-lime-400 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-lime-300">
-                        Get support
-                    </button>
+                    <p class="mb-4 text-xs text-emerald-200/80">Our support team is online.</p>
+                    <button class="w-full rounded-xl bg-lime-400 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-lime-300">Get support</button>
                 </div>
-
                 <div class="flex items-center justify-between gap-2 border-t border-gray-100 pt-2">
                     <div class="flex min-w-0 items-center space-x-3">
-                        <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-800">
-                            AO
-                        </div>
-
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-800">AO</div>
                         <div class="min-w-0">
-                            <h5 class="truncate text-xs font-semibold text-gray-900">
-                                Opeyemi Adegbesan
-                            </h5>
-                            <p class="truncate text-[10px] text-gray-400">
-                                adegbesanopeyemi55@gmail.com
-                            </p>
+                            <h5 class="truncate text-xs font-semibold text-gray-900">Opeyemi Adegbesan</h5>
+                            <p class="truncate text-[10px] text-gray-400">adegbesanopeyemi55@gmail.com</p>
                         </div>
                     </div>
-
-                    <button class="shrink-0 text-gray-400 hover:text-gray-600">
-                        <i class="fa-solid fa-ellipsis-vertical"></i>
-                    </button>
+                    <button class="shrink-0 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                 </div>
             </div>
         </aside>
@@ -276,187 +244,109 @@
         <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <main id="main-content" class="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 lg:pb-8 lg:p-8 transition-all duration-200">
                 <header class="mb-6 space-y-4">
+                    <!-- ... (Your header HTML remains exactly the same) ... -->
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3 lg:hidden">
                             <div class="flex h-9 w-9 items-center justify-center rounded-full bg-green-700">
                                 <i class="fa-solid fa-bolt text-yellow-300"></i>
                             </div>
-
-                            <span class="text-xl font-bold">
-                                Fuel<span class="text-green-700">less</span>
-                            </span>
+                            <span class="text-xl font-bold">Fuel<span class="text-green-700">less</span></span>
                         </div>
-
                         <div class="hidden lg:block">
-                            <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                                Welcome back, Opeyemi
-                            </p>
-                            <h1 id="animated-heading"
-                                class="text-2xl font-bold tracking-tight text-gray-900 transition-all duration-500 xl:text-3xl">
-                                Find fuel near you
-                            </h1>
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Welcome back, Opeyemi</p>
+                            <h1 id="animated-heading" class="text-2xl font-bold tracking-tight text-gray-900 transition-all duration-500 xl:text-3xl">Find fuel near you</h1>
                         </div>
-
                         <div class="flex items-center gap-2.5">
-                            <button id="bell-btn"
-                                class="relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/80 bg-white text-gray-600 shadow-sm transition hover:bg-gray-50 active:scale-95">
+                            <button id="bell-btn" class="relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200/80 bg-white text-gray-600 shadow-sm transition hover:bg-gray-50 active:scale-95">
                                 <i class="fa-regular fa-bell text-sm"></i>
-
-                                <span id="notif-badge"
-                                    class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-md">
-                                    3
-                                </span>
+                                <span id="notif-badge" class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-md">3</span>
                             </button>
                         </div>
                     </div>
-
                     <div class="pt-1 lg:hidden">
-                        <p class="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-                            Welcome back, Opeyemi
-                        </p>
-
-                        <h1 class="text-2xl font-bold tracking-tight text-gray-900">
-                            Find fuel near you
-                        </h1>
+                        <p class="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">Welcome back, Opeyemi</p>
+                        <h1 class="text-2xl font-bold tracking-tight text-gray-900">Find fuel near you</h1>
                     </div>
                 </header>
 
                 <div class="mb-5 flex flex-col gap-3 md:flex-row">
                     <div class="relative min-w-0 flex-1">
-                        <i
-                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400">
-                        </i>
-
-                        <input type="text" id="search-input"
-                            placeholder="Search by area or station name (e.g. Nipco, Lekki)"
-                            class="w-full rounded-2xl border border-gray-200/80 bg-white py-3.5 pl-11 pr-4 text-sm shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-700">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400"></i>
+                        <input type="text" id="search-input" placeholder="Search by area or station name (e.g. Nipco, Lekki)" class="w-full rounded-2xl border border-gray-200/80 bg-white py-3.5 pl-11 pr-4 text-sm shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-700">
                     </div>
-
-                    <button id="location-btn"
-                        class="flex shrink-0 items-center justify-center space-x-2 rounded-2xl border border-emerald-100 bg-emerald-50/70 px-5 py-3.5 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100">
+                    <button id="location-btn" class="flex shrink-0 items-center justify-center space-x-2 rounded-2xl border border-emerald-100 bg-emerald-50/70 px-5 py-3.5 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100">
                         <i class="fa-solid fa-location-crosshairs text-sm text-emerald-700"></i>
                         <span id="location-text">Use my location</span>
                     </button>
                 </div>
 
                 <div class="mb-6 flex items-center gap-2 overflow-x-auto pb-2">
-                    <button
-                        class="filter-chip shrink-0 rounded-full bg-emerald-900 px-4 py-2 text-xs font-medium text-white"
-                        data-filter="all">
-                        All stations
-                    </button>
-
-                    <button
-                        class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600"
-                        data-filter="price">
-                        Lowest price
-                    </button>
-
-                    <button
-                        class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600"
-                        data-filter="queue">
-                        Shortest queue
-                    </button>
-
-                    <button
-                        class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600"
-                        data-filter="nearest">
-                        Nearest
-                    </button>
+                    <button class="filter-chip shrink-0 rounded-full bg-emerald-900 px-4 py-2 text-xs font-medium text-white" data-filter="all">All stations</button>
+                    <button class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600" data-filter="price">Lowest price</button>
+                    <button class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600" data-filter="queue">Shortest queue</button>
+                    <button class="filter-chip shrink-0 rounded-full border border-gray-200/60 bg-white px-4 py-2 text-xs font-medium text-gray-600" data-filter="nearest">Nearest</button>
                 </div>
 
                 <div class="mb-4 flex items-center justify-between gap-3">
                     <div>
-                        <h3 id="station-heading" class="text-base font-semibold text-gray-900 md:text-lg">
-                            Stations around you
-                        </h3>
-
-                        <p id="station-subheading" class="text-xs text-gray-400">
-                            Showing verified stations
-                        </p>
+                        <h3 id="station-heading" class="text-base font-semibold text-gray-900 md:text-lg">Stations around you</h3>
+                        <p id="station-subheading" class="text-xs text-gray-400">Showing verified stations</p>
                     </div>
-
                     <span class="flex shrink-0 items-center text-[11px] font-medium text-gray-500">
-                        <span class="mr-1.5 h-2 w-2 rounded-full bg-emerald-500"></span>
-                        Live availability
+                        <span class="mr-1.5 h-2 w-2 rounded-full bg-emerald-500"></span>Live availability
                     </span>
                 </div>
 
-                <div id="stations-grid"
-                    class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                <!-- ============================================== -->
+                <!-- NEW: SKELETON LOADER CONTAINER -->
+                <!-- ============================================== -->
+                <div id="skeleton-loader" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 hidden">
+                    <!-- Cards generated by JS -->
                 </div>
 
-                <section id="map-container"
-                    class="relative mb-2 flex h-56 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/60 transition-all duration-500 sm:h-64 lg:h-72">
+                <!-- REAL STATIONS GRID -->
+                <div id="stations-grid" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"></div>
 
+                <section id="map-container" class="relative mb-2 flex h-56 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/60 transition-all duration-500 sm:h-64 lg:h-72">
+                    <!-- ... (Your map container HTML remains exactly the same) ... -->
                     <div id="map-preview-bg" class="absolute inset-0 flex h-full w-full items-center justify-center">
-
-                        <div
-                            class="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] opacity-20 [background-size:16px_16px]">
-                        </div>
-
-                        <div
-                            class="absolute left-1/3 top-1/2 flex h-8 w-8 -translate-y-1/2 rotate-[-45deg] items-center justify-center rounded-xl rounded-br-none bg-emerald-950 text-white shadow-lg">
+                        <div class="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] opacity-20 [background-size:16px_16px]"></div>
+                        <div class="absolute left-1/3 top-1/2 flex h-8 w-8 -translate-y-1/2 rotate-[-45deg] items-center justify-center rounded-xl rounded-br-none bg-emerald-950 text-white shadow-lg">
                             <i class="fa-solid fa-gas-pump rotate-45 text-xs"></i>
                         </div>
-
-                        <div
-                            class="absolute right-1/3 top-1/3 flex h-8 w-8 rotate-[-45deg] items-center justify-center rounded-xl rounded-br-none bg-emerald-950 text-white shadow-lg">
+                        <div class="absolute right-1/3 top-1/3 flex h-8 w-8 rotate-[-45deg] items-center justify-center rounded-xl rounded-br-none bg-emerald-950 text-white shadow-lg">
                             <i class="fa-solid fa-gas-pump rotate-45 text-xs"></i>
                         </div>
-
-                        <button id="open-map-btn" type="button"
-                            class="relative z-10 flex items-center space-x-2 rounded-xl bg-emerald-950 px-5 py-3 text-xs font-semibold text-white shadow-md transition hover:bg-emerald-900">
+                        <button id="open-map-btn" type="button" class="relative z-10 flex items-center space-x-2 rounded-xl bg-emerald-950 px-5 py-3 text-xs font-semibold text-white shadow-md transition hover:bg-emerald-900">
                             <span>Open map view</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </button>
                     </div>
-
                     <div id="embedded-map" class="absolute inset-0 hidden h-full w-full">
-                        <iframe id="map-iframe" title="Nearby fuel stations map" class="h-full w-full border-0"
-                            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            src="https://maps.google.com/maps?q=gas+station+Lagos&t=&z=14&ie=UTF8&iwloc=&output=embed">
-                        </iframe>
+                        <iframe id="map-iframe" title="Nearby fuel stations map" class="h-full w-full border-0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=gas+station+Lagos&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
                     </div>
                 </section>
-
             </main>
 
-            <!-- Transparent Glass Meniscus Bottom Navigation (Mobile & Unfolded Screens < lg) -->
+            <!-- Mobile Nav Meniscus (Remains Exactly the same) -->
             <div class="meniscus-dock-wrap lg:hidden">
                 <nav id="meniscus-nav" class="meniscus-bar" aria-label="Primary Mobile Navigation">
                     <div id="meniscus-cutout" class="meniscus-cutout" aria-hidden="true"></div>
-
-                    <a href="./welcomepage.html" data-index="0" data-color="#a3e635" data-glow="rgba(163, 230, 53, 0.55)" data-icon="fa-house"
-                        class="meniscus-item">
-                        <i class="fa-solid fa-house text-lg"></i>
-                        <span>Home</span>
+                    <a href="./welcomepage.html" data-index="0" data-color="#a3e635" data-glow="rgba(163, 230, 53, 0.55)" data-icon="fa-house" class="meniscus-item">
+                        <i class="fa-solid fa-house text-lg"></i><span>Home</span>
                     </a>
-
-                    <a href="./findfuelpage.html" data-index="1" data-color="#38bdf8" data-glow="rgba(56, 189, 248, 0.55)" data-icon="fa-gas-pump"
-                        class="meniscus-item is-active">
-                        <i class="fa-solid fa-gas-pump text-lg"></i>
-                        <span>Stations</span>
+                    <a href="./findfuelpage.html" data-index="1" data-color="#38bdf8" data-glow="rgba(56, 189, 248, 0.55)" data-icon="fa-gas-pump" class="meniscus-item is-active">
+                        <i class="fa-solid fa-gas-pump text-lg"></i><span>Stations</span>
                     </a>
-
-                    <a href="./buyfuelpage.html" data-index="2" data-color="#facc15" data-glow="rgba(250, 204, 21, 0.6)" data-icon="fa-bolt"
-                        class="meniscus-item">
-                        <i class="fa-solid fa-bolt text-lg"></i>
-                        <span>Buy</span>
+                    <a href="./buyfuelpage.html" data-index="2" data-color="#facc15" data-glow="rgba(250, 204, 21, 0.6)" data-icon="fa-bolt" class="meniscus-item">
+                        <i class="fa-solid fa-bolt text-lg"></i><span>Buy</span>
                     </a>
-
-                    <a href="./mypurchase.html" data-index="3" data-color="#c084fc" data-glow="rgba(192, 132, 252, 0.55)" data-icon="fa-receipt"
-                        class="meniscus-item">
-                        <i class="fa-solid fa-receipt text-lg"></i>
-                        <span>Purchases</span>
+                    <a href="./mypurchase.html" data-index="3" data-color="#c084fc" data-glow="rgba(192, 132, 252, 0.55)" data-icon="fa-receipt" class="meniscus-item">
+                        <i class="fa-solid fa-receipt text-lg"></i><span>Purchases</span>
                     </a>
-
-                    <a href="" id="profile-nav-btn" data-index="4" data-color="#fb7185" data-glow="rgba(251, 113, 133, 0.55)" data-icon="fa-user"
-                        class="meniscus-item">
-                        <i class="fa-regular fa-user text-lg"></i>
-                        <span>Profile</span>
+                    <a href="" id="profile-nav-btn" data-index="4" data-color="#fb7185" data-glow="rgba(251, 113, 133, 0.55)" data-icon="fa-user" class="meniscus-item">
+                        <i class="fa-regular fa-user text-lg"></i><span>Profile</span>
                     </a>
-
                     <div id="meniscus-bead" class="meniscus-bead" aria-hidden="true">
                         <i id="meniscus-bead-icon" class="fa-solid fa-gas-pump text-base"></i>
                     </div>
@@ -465,8 +355,8 @@
         </div>
     </div>
 
-    <div id="direction-modal"
-        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[99999] hidden items-center justify-center p-4">
+    <!-- Modals (Remain exactly the same) -->
+    <div id="direction-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[99999] hidden items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col">
             <div class="px-6 py-5 bg-[#145337] text-white flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -478,134 +368,72 @@
                         <p class="text-[11px] text-emerald-200">GPS Route to station</p>
                     </div>
                 </div>
-                <button id="close-direction-modal"
-                    class="w-8 h-8 rounded-full bg-emerald-800/80 hover:bg-emerald-700 text-white flex items-center justify-center transition">
+                <button id="close-direction-modal" class="w-8 h-8 rounded-full bg-emerald-800/80 hover:bg-emerald-700 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
-
             <div class="p-6 space-y-4">
                 <div id="direction-content" class="text-xs text-gray-700"></div>
-
-                <a id="open-maps-link" href="#" target="_blank"
-                    class="w-full bg-[#145337] hover:bg-[#09482d] text-white py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
-                    <i class="fa-solid fa-location-arrow"></i>
-                    <span>Start Navigation in Google Maps</span>
+                <a id="open-maps-link" href="#" target="_blank" class="w-full bg-[#145337] hover:bg-[#09482d] text-white py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
+                    <i class="fa-solid fa-location-arrow"></i><span>Start Navigation in Google Maps</span>
                 </a>
             </div>
         </div>
     </div>
 
-    <div id="profile-modal"
-        class="fixed inset-0 z-[99999] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-
+    <div id="profile-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <!-- ... (Your profile modal HTML remains exactly the same) ... -->
         <div class="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-
             <div class="flex items-center justify-between bg-[#145337] px-6 py-5 text-white">
                 <div class="flex items-center gap-3">
-                    <div
-                        class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-yellow-300">
-                        AO
-                    </div>
-
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-yellow-300">AO</div>
                     <div>
                         <h3 class="text-base font-bold">My Profile</h3>
-                        <p class="text-[11px] text-emerald-200">
-                            Account details & preferences
-                        </p>
+                        <p class="text-[11px] text-emerald-200">Account details & preferences</p>
                     </div>
                 </div>
-
-                <button id="close-profile-modal"
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-800/80 text-white transition hover:bg-emerald-700">
+                <button id="close-profile-modal" class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-800/80 text-white transition hover:bg-emerald-700">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
-
             <div class="flex-1 space-y-6 overflow-y-auto p-6">
-
                 <div class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-4">
-                    <div
-                        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-200 text-lg font-bold text-amber-800 shadow-sm">
-                        AO
-                    </div>
-
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-200 text-lg font-bold text-amber-800 shadow-sm">AO</div>
                     <div class="min-w-0">
-                        <h4 class="text-sm font-bold text-gray-900">
-                            Opeyemi Adegbesan
-                        </h4>
-
-                        <p class="break-words text-xs text-gray-500">
-                            adegbesanopeyemi55@gmail.com
-                        </p>
-
-                        <span
-                            class="mt-1 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                            Verified Corps Member (Lagos)
-                        </span>
+                        <h4 class="text-sm font-bold text-gray-900">Opeyemi Adegbesan</h4>
+                        <p class="break-words text-xs text-gray-500">adegbesanopeyemi55@gmail.com</p>
+                        <span class="mt-1 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">Verified Corps Member (Lagos)</span>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 gap-3">
                     <div class="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 text-center">
-                        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                            Wallet Balance
-                        </span>
-
-                        <span id="profile-wallet-display" class="text-lg font-bold text-emerald-950">
-                            &#8358;0.00
-                        </span>
+                        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-emerald-800">Wallet Balance</span>
+                        <span id="profile-wallet-display" class="text-lg font-bold text-emerald-950">&#8358;0.00</span>
                     </div>
-
                     <div class="rounded-2xl border border-amber-100 bg-amber-50/50 p-4 text-center">
-                        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-amber-800">
-                            Total Fuel Bought
-                        </span>
-
-                        <span id="profile-fuel-display" class="text-lg font-bold text-amber-900">
-                            0 L
-                        </span>
+                        <span class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-amber-800">Total Fuel Bought</span>
+                        <span id="profile-fuel-display" class="text-lg font-bold text-amber-900">0 L</span>
                     </div>
                 </div>
-
                 <div class="space-y-3">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                        App Settings
-                    </span>
-
-                    <div
-                        class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white p-3.5 shadow-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">App Settings</span>
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white p-3.5 shadow-sm">
                         <div class="flex items-center gap-3 text-xs font-semibold text-gray-700">
-                            <i class="fa-solid fa-location-dot text-emerald-700"></i>
-                            <span>Location Service</span>
+                            <i class="fa-solid fa-location-dot text-emerald-700"></i><span>Location Service</span>
                         </div>
-
-                        <span class="text-xs font-bold text-emerald-700">
-                            Active (Lagos)
-                        </span>
+                        <span class="text-xs font-bold text-emerald-700">Active (Lagos)</span>
                     </div>
-
-                    <div
-                        class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white p-3.5 shadow-sm">
                         <div class="flex items-center gap-3 text-xs font-semibold text-gray-700">
-                            <i class="fa-solid fa-shield-halved text-emerald-700"></i>
-                            <span>Security Encryption</span>
+                            <i class="fa-solid fa-shield-halved text-emerald-700"></i><span>Security Encryption</span>
                         </div>
-
                         <span class="text-xs text-gray-500">Token Enabled</span>
                     </div>
                 </div>
             </div>
-
             <div class="flex items-center justify-between border-t border-gray-100 bg-gray-50 px-6 py-4 text-xs">
-                <button id="clear-data-btn" class="font-semibold text-red-600 transition hover:text-red-700">
-                    Reset local data
-                </button>
-
-                <button id="close-profile-modal-btn"
-                    class="rounded-xl bg-[#145337] px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-[#09482d]">
-                    Done
-                </button>
+                <button id="clear-data-btn" class="font-semibold text-red-600 transition hover:text-red-700">Reset local data</button>
+                <button id="close-profile-modal-btn" class="rounded-xl bg-[#145337] px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-[#09482d]">Done</button>
             </div>
         </div>
     </div>
