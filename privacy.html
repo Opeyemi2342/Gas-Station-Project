@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - Fuelless</title>
+    <link rel="stylesheet" href="./dist/output.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-900 antialiased">
+    <!-- Top Bar -->
+    <header class="bg-[#073621] text-white sticky top-0 z-20 border-b border-emerald-900/60">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="./index.html" class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-green-700 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-yellow-300 text-xs"></i>
+                </div>
+                <span class="text-lg font-bold tracking-tight">Fuel<span class="text-green-500">less</span></span>
+            </a>
+
+            <div class="flex items-center space-x-5 text-xs font-semibold">
+                <a href="./terms.html" class="text-emerald-200 hover:text-white transition">Terms of Service</a>
+                <a href="./signuppage.html" class="bg-white text-[#073621] px-4 py-2 rounded-xl hover:bg-emerald-50 transition">
+                    Back to sign up
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Sticky TOC -->
+        <aside class="lg:col-span-1">
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 lg:sticky lg:top-24 space-y-2 text-xs">
+                <p class="font-bold text-[#073621] uppercase tracking-wider text-[10px] mb-3">On this page</p>
+                <a href="#data-collected" class="block text-gray-600 hover:text-emerald-800 py-1">1. Data We Collect</a>
+                <a href="#how-used" class="block text-gray-600 hover:text-emerald-800 py-1">2. How We Use Data</a>
+                <a href="#sharing" class="block text-gray-600 hover:text-emerald-800 py-1">3. Sharing & Processors</a>
+                <a href="#security" class="block text-gray-600 hover:text-emerald-800 py-1">4. Security & Retention</a>
+                <a href="#rights" class="block text-gray-600 hover:text-emerald-800 py-1">5. Your Privacy Rights</a>
+            </div>
+        </aside>
+
+        <!-- Document Body -->
+        <article class="lg:col-span-3 bg-white border border-gray-200 rounded-3xl p-8 sm:p-10 space-y-8 shadow-sm">
+            <div class="border-b border-gray-100 pb-6">
+                <p class="text-[11px] font-bold text-green-700 uppercase tracking-wider mb-2">Legal</p>
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
+                <p class="text-xs text-gray-500 mt-2">Effective date: December 31, 2026 • Aligned with NDPA principles</p>
+            </div>
+
+            <section id="data-collected" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                <h2 class="text-lg font-bold text-gray-900">1. Information We Collect</h2>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Account & contact data:</strong> Full name, email address, normalized phone number (+234), and account verification status.</li>
+                    <li><strong>Authentication records:</strong> Password hashes (never plain-text passwords), OTP verification timestamps, and reset audit logs.</li>
+                    <li><strong>Transaction & pass data:</strong> Fuel pass purchases, station redemption timestamps, and refund/dispute records.</li>
+                    <li><strong>Device & telemetry:</strong> Browser/app metadata, IP address, and security signals used for fraud prevention.</li>
+                </ul>
+            </section>
+
+            <section id="how-used" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                <h2 class="text-lg font-bold text-gray-900">2. How We Use Your Information</h2>
+                <p>
+                    We process personal data to create and authenticate your account, deliver 6-digit OTP emails, enforce our
+                    one-account-per-user rule, issue and validate QR fuel passes, prevent fraud, and comply with legal obligations.
+                </p>
+            </section>
+
+            <section id="sharing" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                <h2 class="text-lg font-bold text-gray-900">3. Sharing & Service Processors</h2>
+                <p>
+                    We do not sell your personal data. We share limited data only with verified processors—such as email/OTP
+                    providers, payment gateways, cloud hosting, and participating fuel stations (only what is needed to validate
+                    a pass)—or when required by law.
+                </p>
+            </section>
+
+            <section id="security" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                <h2 class="text-lg font-bold text-gray-900">4. Storage, Security & Retention</h2>
+                <p>
+                    In production, passwords should be salted and hashed with Argon2id or bcrypt on the server, sessions stored
+                    in secure <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">HttpOnly</code> cookies, and traffic
+                    encrypted via HTTPS. Note that during local browser demos, data stored in <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">localStorage</code>
+                    remains on your device until cleared. We retain account and financial records only as long as necessary for
+                    service delivery, dispute resolution, and statutory retention.
+                </p>
+            </section>
+
+            <section id="rights" class="space-y-3 text-sm text-gray-700 leading-relaxed">
+                <h2 class="text-lg font-bold text-gray-900">5. Your Rights & Contact</h2>
+                <p>
+                    Subject to applicable law and fraud-prevention checks, you may request access to, correction of, or
+                    deletion of your personal data, or withdraw consent for optional communications.
+                </p>
+                <p class="text-xs text-gray-500 pt-2">
+                    Data Protection Officer / Support: <span class="font-semibold text-gray-800">privacy@fuelless.example</span>.
+                </p>
+            </section>
+        </article>
+    </main>
+</body>
+
+</html>

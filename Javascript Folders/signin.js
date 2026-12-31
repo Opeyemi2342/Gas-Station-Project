@@ -1,58 +1,73 @@
 document.addEventListener('DOMContentLoaded', () => {
-
     const authForm = document.getElementById('auth-form');
     const passwordInput = document.getElementById('password-input');
     const togglePasswordBtn = document.getElementById('toggle-password');
+    const alertBox = document.getElementById('alert-box');
+    const alertIcon = document.getElementById('alert-icon');
+    const alertText = document.getElementById('alert-text');
 
-    // Password visibility toggle ("Show" / "Hide")
+    function showAlert(message, type = 'error') {
+        alertBox.className = 'mb-5 px-4 py-3 rounded-2xl text-xs font-medium flex items-start space-x-2.5 border';
+        if (type === 'error') {
+            alertBox.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
+            alertIcon.className = 'fa-solid fa-circle-exclamation mt-0.5 text-sm';
+        } else {
+            alertBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+            alertIcon.className = 'fa-solid fa-circle-check mt-0.5 text-sm';
+        }
+        alertText.textContent = message;
+        alertBox.classList.remove('hidden');
+    }
+
+    async function hashPassword(password) {
+        const data = new TextEncoder().encode(password);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    // Password visibility toggle
     if (togglePasswordBtn && passwordInput) {
         togglePasswordBtn.addEventListener('click', () => {
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                togglePasswordBtn.textContent = 'Hide';
-            } else {
-                passwordInput.type = 'password';
-                togglePasswordBtn.textContent = 'Show';
-            }
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
         });
     }
 
-    // Signin form submit handler
+    // Sign in submit
     if (authForm) {
-        authForm.addEventListener('submit', (e) => {
+        authForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            alertBox.classList.add('hidden');
 
-            const emailInput = document.getElementById('email-input').value.trim();
-            const emailKey = emailInput.toLowerCase();
+            const email = document.getElementById('email-input').value.trim().toLowerCase();
+            const password = passwordInput.value;
 
-            // Check if user exists in local storage
-            const storedUser = localStorage.getItem('fuelless_users_' + emailKey);
-
-            let currentUser;
-            if (storedUser) {
-                currentUser = JSON.parse(storedUser);
-            } else {
-                // Default fallback if signing in without prior registration
-                const fallbackName = emailInput.split('@')[0];
-                const capitalizedName = fallbackName.charAt(0).toUpperCase() + fallbackName.slice(1);
-                
-                currentUser = {
-                    fullName: capitalizedName,
-                    email: emailInput
-                };
-                
-                // Save new user profile to local storage
-                localStorage.setItem('fuelless_users_' + emailKey, JSON.stringify(currentUser));
+            const storedRaw = localStorage.getItem('fuelless_users_' + email);
+            if (!storedRaw) {
+                return showAlert('No account found with this email. Please create an account first.');
             }
 
-            // Store the currently active logged-in user session
-            localStorage.setItem('fuelless_current_user', JSON.stringify(currentUser));
+            const user = JSON.parse(storedRaw);
+            const enteredHash = await hashPassword(password);
 
-            alert(`Sign in successful! Welcome back, ${currentUser.fullName}.`);
+            if (user.passwordHash && user.passwordHash !== enteredHash) {
+                return showAlert('Incorrect password. Please try again.');
+            }
 
-            // Redirect to overview/welcome page
-            window.location.href = './welcomepage.html';
+            localStorage.setItem('fuelless_current_user', JSON.stringify({
+                id: user.id,
+                fullName: user.fullName,
+                email: user.email,
+                verified: user.verified ?? true
+            }));
+
+            showAlert(`Welcome back, ${user.fullName}! Redirecting...`, 'success');
+            setTimeout(() => {
+                window.location.href = './welcomepage.html';
+            }, 900);
         });
     }
-
 });
