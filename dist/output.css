@@ -709,9 +709,6 @@
   .w-20 {
     width: calc(var(--spacing) * 20);
   }
-  .w-24 {
-    width: calc(var(--spacing) * 24);
-  }
   .w-36 {
     width: calc(var(--spacing) * 36);
   }
@@ -1113,9 +1110,6 @@
   }
   .border-emerald-200 {
     border-color: var(--color-emerald-200);
-  }
-  .border-emerald-400 {
-    border-color: var(--color-emerald-400);
   }
   .border-emerald-400\/20 {
     border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 20%, transparent);
@@ -2156,9 +2150,6 @@
   }
   .text-sky-800 {
     color: var(--color-sky-800);
-  }
-  .text-teal-700 {
-    color: var(--color-teal-700);
   }
   .text-teal-800 {
     color: var(--color-teal-800);
