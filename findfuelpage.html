@@ -9,6 +9,112 @@
     <link rel="stylesheet" href="./dist/output.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Fuelless Logo Mark: Resting -> Stroke Wipe -> Energy Pulse -> Resting */
+        .fuelless-mark {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fuelless-mark svg {
+            width: 38px;
+            height: 38px;
+            overflow: visible;
+        }
+
+        .fuelless-circle-bg {
+            fill: #15803d; /* Tailwind green-700 */
+        }
+
+        .fuelless-bolt-solid {
+            fill: #fde047; /* Tailwind yellow-300 */
+            animation: fuelless-bolt-rest 3.6s ease-in-out infinite;
+        }
+
+        .fuelless-bolt-wipe {
+            fill: none;
+            stroke: #fef08a; /* bright yellow-200 wipe */
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 120;
+            stroke-dashoffset: 120;
+            opacity: 0;
+            animation: fuelless-bolt-stroke 3.6s cubic-bezier(0.25, 0.9, 0.3, 1) infinite;
+        }
+
+        .fuelless-ring-pulse {
+            fill: none;
+            stroke: #fde047;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-dasharray: 56 120;
+            stroke-dashoffset: 0;
+            opacity: 0;
+            transform-origin: 24px 24px;
+            animation: fuelless-arc-pulse 3.6s ease-out infinite;
+        }
+
+        @keyframes fuelless-bolt-rest {
+            0%, 42% { opacity: 1; }
+            50% { opacity: 0.25; }
+            68% { opacity: 0.92; }
+            78%, 100% { opacity: 1; }
+        }
+
+        @keyframes fuelless-bolt-stroke {
+            0%, 45% {
+                stroke-dashoffset: 120;
+                opacity: 0;
+            }
+            50% {
+                stroke-dashoffset: 120;
+                opacity: 1;
+            }
+            68% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+            76% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+        }
+
+        @keyframes fuelless-arc-pulse {
+            0%, 58% {
+                opacity: 0;
+                transform: scale(0.92) rotate(-25deg);
+            }
+            68% {
+                opacity: 0.85;
+                transform: scale(1.03) rotate(20deg);
+            }
+            82%, 100% {
+                opacity: 0;
+                transform: scale(1.1) rotate(55deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fuelless-bolt-solid,
+            .fuelless-bolt-wipe,
+            .fuelless-ring-pulse {
+                animation: none;
+            }
+            .fuelless-bolt-solid { opacity: 1; }
+            .fuelless-bolt-wipe,
+            .fuelless-ring-pulse { opacity: 0; }
+        }
+
         /* Transparent iPhone Glass Meniscus Dock (Hidden at lg: 1024px+ when sidebar is visible) */
         .meniscus-dock-wrap {
             position: fixed;
@@ -189,15 +295,22 @@
 
 <body class="h-full m-0 overflow-hidden bg-[#F8F9FA] font-sans text-gray-800 antialiased">
     <div class="flex h-screen w-full overflow-hidden">
-        <!-- Sidebar (same as before) -->
+        <!-- Sidebar -->
         <aside id="sidebar"
             class="hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-gray-200 bg-white p-6 lg:flex">
-            <!-- ... (Your sidebar HTML remains exactly the same) ... -->
             <div>
                 <div class="flex items-center gap-3">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-green-700">
-                        <i class="fa-solid fa-bolt text-yellow-300"></i>
-                    </div>
+                    <!-- Animated Logo -->
+                    <span class="fuelless-mark" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                            <circle class="fuelless-circle-bg" cx="24" cy="24" r="22" />
+                            <circle class="fuelless-ring-pulse" cx="24" cy="24" r="19" />
+                            <path class="fuelless-bolt-solid"
+                                d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                            <path class="fuelless-bolt-wipe"
+                                d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                        </svg>
+                    </span>
                     <span class="text-xl font-bold">Fuel<span class="text-green-700">less</span></span>
                 </div>
                 <div class="mt-5 space-y-1">
@@ -244,12 +357,19 @@
         <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <main id="main-content" class="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 lg:pb-8 lg:p-8 transition-all duration-200">
                 <header class="mb-6 space-y-4">
-                    <!-- ... (Your header HTML remains exactly the same) ... -->
                     <div class="flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3 lg:hidden">
-                            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-green-700">
-                                <i class="fa-solid fa-bolt text-yellow-300"></i>
-                            </div>
+                            <!-- Animated Logo (Mobile Header) -->
+                            <span class="fuelless-mark" aria-hidden="true">
+                                <svg viewBox="0 0 48 48">
+                                    <circle class="fuelless-circle-bg" cx="24" cy="24" r="22" />
+                                    <circle class="fuelless-ring-pulse" cx="24" cy="24" r="19" />
+                                    <path class="fuelless-bolt-solid"
+                                        d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                                    <path class="fuelless-bolt-wipe"
+                                        d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                                </svg>
+                            </span>
                             <span class="text-xl font-bold">Fuel<span class="text-green-700">less</span></span>
                         </div>
                         <div class="hidden lg:block">
@@ -297,9 +417,7 @@
                     </span>
                 </div>
 
-                <!-- ============================================== -->
-                <!-- NEW: SKELETON LOADER CONTAINER -->
-                <!-- ============================================== -->
+                <!-- SKELETON LOADER CONTAINER -->
                 <div id="skeleton-loader" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 hidden">
                     <!-- Cards generated by JS -->
                 </div>
@@ -308,7 +426,6 @@
                 <div id="stations-grid" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"></div>
 
                 <section id="map-container" class="relative mb-2 flex h-56 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/60 transition-all duration-500 sm:h-64 lg:h-72">
-                    <!-- ... (Your map container HTML remains exactly the same) ... -->
                     <div id="map-preview-bg" class="absolute inset-0 flex h-full w-full items-center justify-center">
                         <div class="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] opacity-20 [background-size:16px_16px]"></div>
                         <div class="absolute left-1/3 top-1/2 flex h-8 w-8 -translate-y-1/2 rotate-[-45deg] items-center justify-center rounded-xl rounded-br-none bg-emerald-950 text-white shadow-lg">
@@ -328,7 +445,7 @@
                 </section>
             </main>
 
-            <!-- Mobile Nav Meniscus (Remains Exactly the same) -->
+            <!-- Mobile Nav Meniscus -->
             <div class="meniscus-dock-wrap lg:hidden">
                 <nav id="meniscus-nav" class="meniscus-bar" aria-label="Primary Mobile Navigation">
                     <div id="meniscus-cutout" class="meniscus-cutout" aria-hidden="true"></div>
@@ -355,7 +472,7 @@
         </div>
     </div>
 
-    <!-- Modals (Remain exactly the same) -->
+    <!-- Modals -->
     <div id="direction-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[99999] hidden items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col">
             <div class="px-6 py-5 bg-[#145337] text-white flex items-center justify-between">
@@ -382,7 +499,6 @@
     </div>
 
     <div id="profile-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-        <!-- ... (Your profile modal HTML remains exactly the same) ... -->
         <div class="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
             <div class="flex items-center justify-between bg-[#145337] px-6 py-5 text-white">
                 <div class="flex items-center gap-3">

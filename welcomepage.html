@@ -8,6 +8,112 @@
     <link rel="stylesheet" href="./dist/output.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
+        /* Fuelless Logo Mark: Resting -> Stroke Wipe -> Energy Pulse -> Resting */
+        .fuelless-mark {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fuelless-mark svg {
+            width: 38px;
+            height: 38px;
+            overflow: visible;
+        }
+
+        .fuelless-circle-bg {
+            fill: #15803d; /* Tailwind green-700 */
+        }
+
+        .fuelless-bolt-solid {
+            fill: #fde047; /* Tailwind yellow-300 */
+            animation: fuelless-bolt-rest 3.6s ease-in-out infinite;
+        }
+
+        .fuelless-bolt-wipe {
+            fill: none;
+            stroke: #fef08a; /* bright yellow-200 wipe */
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 120;
+            stroke-dashoffset: 120;
+            opacity: 0;
+            animation: fuelless-bolt-stroke 3.6s cubic-bezier(0.25, 0.9, 0.3, 1) infinite;
+        }
+
+        .fuelless-ring-pulse {
+            fill: none;
+            stroke: #fde047;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-dasharray: 56 120;
+            stroke-dashoffset: 0;
+            opacity: 0;
+            transform-origin: 24px 24px;
+            animation: fuelless-arc-pulse 3.6s ease-out infinite;
+        }
+
+        @keyframes fuelless-bolt-rest {
+            0%, 42% { opacity: 1; }
+            50% { opacity: 0.25; }
+            68% { opacity: 0.92; }
+            78%, 100% { opacity: 1; }
+        }
+
+        @keyframes fuelless-bolt-stroke {
+            0%, 45% {
+                stroke-dashoffset: 120;
+                opacity: 0;
+            }
+            50% {
+                stroke-dashoffset: 120;
+                opacity: 1;
+            }
+            68% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+            76% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+        }
+
+        @keyframes fuelless-arc-pulse {
+            0%, 58% {
+                opacity: 0;
+                transform: scale(0.92) rotate(-25deg);
+            }
+            68% {
+                opacity: 0.85;
+                transform: scale(1.03) rotate(20deg);
+            }
+            82%, 100% {
+                opacity: 0;
+                transform: scale(1.1) rotate(55deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fuelless-bolt-solid,
+            .fuelless-bolt-wipe,
+            .fuelless-ring-pulse {
+                animation: none;
+            }
+            .fuelless-bolt-solid { opacity: 1; }
+            .fuelless-bolt-wipe,
+            .fuelless-ring-pulse { opacity: 0; }
+        }
+
         /* Transparent iPhone Glass Meniscus Dock (Hidden at lg: 1024px+ when sidebar is visible) */
         .meniscus-dock-wrap {
             position: fixed;
@@ -184,9 +290,17 @@
 
             <div>
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-green-700 flex items-center justify-center">
-                        <i class="fa-solid fa-bolt text-yellow-300"></i>
-                    </div>
+                    <!-- Animated Logo -->
+                    <span class="fuelless-mark" aria-hidden="true">
+                        <svg viewBox="0 0 48 48">
+                            <circle class="fuelless-circle-bg" cx="24" cy="24" r="22" />
+                            <circle class="fuelless-ring-pulse" cx="24" cy="24" r="19" />
+                            <path class="fuelless-bolt-solid"
+                                d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                            <path class="fuelless-bolt-wipe"
+                                d="M27.2 10.5L15.5 25.5H23.5L20.8 37.5L32.5 22.5H24.5L27.2 10.5Z" />
+                        </svg>
+                    </span>
 
                     <span class="text-xl font-bold">
                         <span>Fuel</span><span class="text-green-700">less</span>
